@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun English Kids — Masuk</title>
+
+  <!-- Bootstrap 5 CSS via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+  <!-- Gaya kustom proyek -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- === WRAPPER TENGAH LAYAR === -->
+  <div class="container d-flex align-items-center justify-content-center min-vh-100 py-4">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+
+      <!-- Judul aplikasi -->
+      <div class="text-center mb-4">
+        <div class="display-5 mb-1 teks-ungu">
+          <i class="bi bi-stars"></i>
+        </div>
+        <h1 class="fw-bold teks-ungu">Fun English Kids</h1>
+        <p class="text-muted">Belajar Bahasa Inggris Seru & Menyenangkan!</p>
+      </div>
+
+      <!-- === KARTU LOGIN UTAMA === -->
+      <div class="card shadow-lg border-0 kartu-utama">
+        <div class="card-body p-4">
+
+          <!-- Tab Navigasi: Anak vs Guru -->
+          <ul class="nav nav-tabs nav-fill flex-nowrap mb-4" id="tabLogin" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active w-100 fw-semibold" id="tab-anak"
+                data-bs-toggle="tab" data-bs-target="#panel-anak"
+                type="button" role="tab">
+                <i class="bi bi-backpack-fill me-2 text-warning"></i><span class="d-none d-sm-inline">Masuk sebagai </span>Anak
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link w-100 fw-semibold" id="tab-guru"
+                data-bs-toggle="tab" data-bs-target="#panel-guru"
+                type="button" role="tab">
+                <i class="bi bi-mortarboard-fill me-2 text-info"></i><span class="d-none d-sm-inline">Masuk sebagai </span>Guru
+              </button>
+            </li>
+          </ul>
+
+          <!-- === KONTEN TAB === -->
+          <div class="tab-content" id="isiTab">
+
+            <!-- ── Tab Anak ── -->
+            <div class="tab-pane fade show active" id="panel-anak" role="tabpanel">
+
+              <!-- Input nama panggilan -->
+              <div class="mb-3">
+                <label for="inputNama" class="form-label fw-semibold">
+                  <i class="bi bi-person-fill me-1"></i> Nama Panggilanmu
+                </label>
+                <input type="text" class="form-control form-control-lg input-anak"
+                  id="inputNama" placeholder="Contoh: Budi, Siti, Rara..." maxlength="20"
+                  onkeydown="if(event.key==='Enter') loginAnak()" />
+              </div>
+
+              <!-- Pilih emoji avatar -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-emoji-smile-fill me-1"></i> Pilih Avatarmu
+                </label>
+                <!-- Grid avatar — klik untuk memilih -->
+                <div class="grid-avatar" id="gridAvatar">
+                  <span class="pilihan-avatar" data-emoji="🐶" onclick="pilihAvatar(this)">🐶</span>
+                  <span class="pilihan-avatar" data-emoji="🐱" onclick="pilihAvatar(this)">🐱</span>
+                  <span class="pilihan-avatar" data-emoji="🦊" onclick="pilihAvatar(this)">🦊</span>
+                  <span class="pilihan-avatar" data-emoji="🐸" onclick="pilihAvatar(this)">🐸</span>
+                  <span class="pilihan-avatar" data-emoji="🐧" onclick="pilihAvatar(this)">🐧</span>
+                  <span class="pilihan-avatar" data-emoji="🦋" onclick="pilihAvatar(this)">🦋</span>
+                  <span class="pilihan-avatar" data-emoji="🐻" onclick="pilihAvatar(this)">🐻</span>
+                  <span class="pilihan-avatar" data-emoji="🐼" onclick="pilihAvatar(this)">🐼</span>
+                </div>
+              </div>
+
+              <!-- Pesan error login anak -->
+              <div class="alert alert-danger d-none" id="errorAnak" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-1"></i>
+                <span id="pesanErrorAnak"></span>
+              </div>
+
+              <!-- Tombol Masuk Anak -->
+              <button class="btn btn-main-anak w-100 btn-lg mt-2" onclick="loginAnak()">
+                <i class="bi bi-play-circle-fill me-2"></i> Ayo Mulai Belajar!
+              </button>
+            </div>
+            <!-- ── Akhir Tab Anak ── -->
+
+            <!-- ── Tab Guru/Admin ── -->
+            <div class="tab-pane fade" id="panel-guru" role="tabpanel">
+
+              <div class="text-center mb-3">
+                <i class="bi bi-key-fill text-warning display-5"></i>
+                <p class="text-muted mt-1">Masukkan PIN untuk mengakses Pojok Guru</p>
+              </div>
+
+              <!-- Input PIN -->
+              <div class="mb-3">
+                <label for="inputPin" class="form-label fw-semibold">
+                  <i class="bi bi-lock-fill me-1"></i> PIN Admin
+                </label>
+                <input type="password" class="form-control form-control-lg input-anak"
+                  id="inputPin" placeholder="Masukkan PIN..." maxlength="10"
+                  onkeydown="if(event.key==='Enter') loginAdmin()" />
+              </div>
+
+              <!-- Pesan error login admin -->
+              <div class="alert alert-danger d-none" id="errorAdmin" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-1"></i>
+                PIN salah! Coba lagi.
+              </div>
+
+              <!-- Tombol Masuk Admin -->
+              <button class="btn btn-main-admin w-100 btn-lg mt-2" onclick="loginAdmin()">
+                <i class="bi bi-shield-lock-fill me-2"></i> Masuk sebagai Guru
+              </button>
+
+              <!-- Petunjuk kecil -->
+              <p class="text-center text-muted mt-3 teks-kecil">
+                Hint: PIN default adalah <strong>1234</strong>
+              </p>
+            </div>
+            <!-- ── Akhir Tab Guru ── -->
+
+          </div>
+          <!-- Akhir tab-content -->
+
+        </div>
+      </div>
+      <!-- Akhir kartu login -->
+
+    </div>
+  </div>
+  <!-- Akhir wrapper -->
+
+  <!-- Bootstrap JS Bundle via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Logika kustom proyek -->
+  <script src="script.js"></script>
+</body>
+</html>

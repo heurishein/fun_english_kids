@@ -1,0 +1,496 @@
+/* ============================================================
+   style.css — Gaya Kustom Fun English Kids
+   Tema: Pastel, ramah anak, sudut tumpul, ceria
+   ============================================================ */
+
+
+/* ===========================
+   BASE & BODY
+=========================== */
+body {
+  background-color: #eef8ff; /* Latar biru langit lembut */
+  color: #2c3e50;             /* Teks gelap nyaman dibaca */
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+
+/* ===========================
+   WARNA TEKS & UKURAN BANTU
+   Pengganti inline style yang dipakai berulang
+=========================== */
+.teks-ungu   { color: #9b59b6; }
+.teks-emas   { color: #f39c12; }
+.teks-hijau  { color: #27ae60; }
+.teks-oranye { color: #e67e22; }
+.teks-pink   { color: #e83e8c; }
+.teks-biru   { color: #3498db; }
+
+.teks-kecil  { font-size: 0.8rem; }
+
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar-brand-custom {
+  background-color: #9b59b6; /* Ungu brand */
+}
+
+
+/* ===========================
+   KARTU UTAMA (semua card)
+=========================== */
+.card {
+  border-radius: 20px !important; /* Sudut tumpul ciri khas */
+  overflow: hidden;               /* Isi (misal tabel) ikut terpotong membulat */
+}
+
+/* Kartu login di halaman login.html */
+.kartu-utama {
+  border-radius: 24px !important;
+}
+
+/* Efek hover naik pada kartu materi */
+.kartu-materi {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.kartu-materi:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+
+/* ===========================
+   WARNA KARTU (PASTEL)
+=========================== */
+.kartu-spelling    { background-color: #fff8e7; } /* Kuning lembut */
+.kartu-word        { background-color: #e8f8f5; } /* Hijau mint */
+.kartu-color       { background-color: #fceef5; } /* Merah muda */
+.kartu-count       { background-color: #f0eeff; } /* Lavender lembut */
+.kartu-kuis        { background-color: #f0eeff; } /* Lavender lembut */
+
+/* Kartu profil dan skor di dashboard */
+.kartu-profil      { background-color: #fff8e7; }
+.kartu-skor        { background-color: #e8f8f5; }
+
+/* Kartu statistik di halaman admin */
+.kartu-stat-modul  { background-color: #f0eeff; }
+.kartu-stat-vocab  { background-color: #e8f8f5; }
+.kartu-stat-siswa  { background-color: #fff8e7; }
+
+/* Ikon besar di kartu statistik admin */
+.ikon-stat {
+  font-size: 2.5rem;
+}
+
+
+/* ===========================
+   AVATAR BULAT
+=========================== */
+.avatar-bulat {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;         /* Agar tidak menyusut saat flex */
+  border-radius: 50%;      /* Lingkaran sempurna */
+  background-color: #fff8e7;
+  border: 3px solid #f39c12;
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ===========================
+   BADGE & PROGRESS BINTANG
+=========================== */
+.badge-bintang {
+  background-color: #f39c12;
+  color: white;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.progress-bintang {
+  height: 18px;
+  border-radius: 50px;
+}
+
+.progress-bar-bintang {
+  background-color: #f39c12; /* Kuning emas */
+}
+
+
+/* ===========================
+   TOMBOL HIJAU (Play & Masuk Anak)
+   Gaya game: bayangan tebal di bawah
+=========================== */
+.btn-play,
+.btn-main-anak {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 50px;           /* Pill shape */
+  font-weight: 700;
+  box-shadow: 0 4px 0 #1a8a47;  /* Efek tombol tebal */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Tombol Play sedikit lebih kecil */
+.btn-play {
+  padding: 8px 20px;
+  font-size: 0.95rem;
+}
+
+.btn-play:hover,
+.btn-main-anak:hover {
+  color: white;
+  background-color: #2ecc71;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1a8a47;
+}
+
+.btn-play:active,
+.btn-main-anak:active {
+  color: white;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1a8a47;
+}
+
+
+/* ===========================
+   TOMBOL MASUK ADMIN (Login)
+=========================== */
+.btn-main-admin {
+  background-color: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #7d3c98;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-main-admin:hover {
+  color: white;
+  background-color: #a569bd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #7d3c98;
+}
+
+.btn-main-admin:active {
+  color: white;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7d3c98;
+}
+
+
+/* ===========================
+   TOMBOL SUARA 🔊
+=========================== */
+.btn-suara {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 50%;           /* Lingkaran penuh */
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #1f6fa8; /* Efek game */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.btn-suara:hover {
+  color: white;
+  background-color: #2980b9;
+  transform: scale(1.1);
+}
+
+.btn-suara:active {
+  transform: scale(0.9);
+  box-shadow: 0 1px 0 #1f6fa8;
+}
+
+/* Versi kecil tombol suara (untuk modul color & count) */
+.btn-suara-sm {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  font-size: 0.9rem;
+}
+
+
+/* ===========================
+   INPUT FORM (Halaman Login)
+=========================== */
+.input-anak {
+  border-radius: 12px !important;
+  border: 2px solid #d6d6d6;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.input-anak:focus {
+  border-color: #9b59b6;
+  box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.15);
+}
+
+/* Tab login Anak / Guru berwarna ungu */
+#tabLogin .nav-link {
+  color: #9b59b6;
+}
+
+#tabLogin .nav-link.active {
+  color: #2c3e50;
+}
+
+
+/* ===========================
+   GRID PEMILIH AVATAR
+=========================== */
+.grid-avatar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Tiap item emoji avatar */
+.pilihan-avatar {
+  font-size: 2rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;           /* Lingkaran */
+  border: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+.pilihan-avatar:hover {
+  transform: scale(1.1);
+  border-color: #d1a0e0;
+}
+
+/* Saat avatar dipilih — border kuning emas + sedikit membesar */
+.pilihan-avatar.terpilih {
+  border-color: #f39c12;
+  transform: scale(1.15);
+  background-color: #fff8e7;
+  box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+}
+
+
+/* ===========================
+   HURUF BESAR (Modul Spelling)
+=========================== */
+.huruf-besar {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #9b59b6;
+}
+
+/* Kotak tiap huruf abjad (A–Z) */
+.kotak-abjad {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: white;
+  cursor: default;
+  user-select: none;
+}
+
+
+/* ===========================
+   KARTU KATA (Modul Word)
+=========================== */
+.kartu-kata {
+  transition: transform 0.2s ease;
+}
+
+.kartu-kata:hover {
+  transform: translateY(-4px);
+}
+
+/* Emoji besar di kartu kata */
+.emoji-kata {
+  font-size: 4rem;
+}
+
+
+/* ===========================
+   LINGKARAN WARNA (Modul Color)
+=========================== */
+.bulir-warna {
+  display: block;
+  border-radius: 50%;           /* Lingkaran sempurna */
+  width: 70px;
+  height: 70px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+  cursor: default;
+}
+
+.bulir-warna:hover {
+  transform: scale(1.1);
+}
+
+/* Warna spesifik tiap lingkaran */
+.warna-red    { background-color: #e74c3c; }
+.warna-blue   { background-color: #3498db; }
+.warna-yellow { background-color: #f1c40f; }
+.warna-green  { background-color: #2ecc71; }
+.warna-orange { background-color: #e67e22; }
+.warna-purple { background-color: #9b59b6; }
+
+
+/* ===========================
+   KARTU ANGKA (Modul Count)
+=========================== */
+.kartu-angka {
+  border-radius: 16px !important;
+  transition: transform 0.2s ease;
+  cursor: default;
+}
+
+.kartu-angka:hover {
+  transform: translateY(-4px);
+}
+
+/* Angka besar di dalam kartu */
+.angka-besar {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Nama angka bahasa Inggris */
+.nama-angka {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+
+/* ===========================
+   TOMBOL JAWABAN KUIS
+=========================== */
+.btn-jawaban {
+  background-color: white;
+  border: 2px solid #9b59b6;
+  color: #2c3e50;
+  border-radius: 15px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  margin-bottom: 10px;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-jawaban:hover {
+  background-color: #f0eeff;
+  border-color: #7d3c98;
+}
+
+/* Jawaban benar → hijau */
+.btn-jawaban.benar {
+  background-color: #27ae60 !important;
+  border-color: #27ae60 !important;
+  color: white !important;
+}
+
+/* Jawaban salah → merah */
+.btn-jawaban.salah {
+  background-color: #e74c3c !important;
+  border-color: #e74c3c !important;
+  color: white !important;
+}
+
+
+/* ===========================
+   TAB PILL MODUL (belajar.html)
+=========================== */
+.pill-modul {
+  border-radius: 50px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #9b59b6;          /* Ungu brand, bukan biru bawaan Bootstrap */
+}
+
+.pill-modul:hover {
+  color: #7d3c98;
+}
+
+.pill-modul.active {
+  background-color: #9b59b6 !important;
+}
+
+/* Tab kuis berwarna berbeda */
+.pill-kuis {
+  color: #e74c3c;
+}
+
+.pill-kuis.active {
+  background-color: #e74c3c !important;
+}
+
+
+/* ===========================
+   MODAL SELAMAT (belajar.html)
+=========================== */
+.modal-selamat {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.modal-selamat .modal-body {
+  background-color: #fff8e7;
+}
+
+.ikon-selamat {
+  font-size: 3.5rem;
+  color: #f39c12;
+}
+
+
+/* ===========================
+   ANIMASI FADE IN UP
+=========================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Class untuk memicu animasi muncul */
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun English Kids — Ruang Belajar</title>
+
+  <!-- Bootstrap 5 CSS via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+  <!-- Gaya kustom proyek -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- === NAVBAR === -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-brand-custom shadow-sm">
+    <div class="container flex-nowrap">
+      <!-- Tombol kembali ke dashboard -->
+      <a class="btn btn-outline-light btn-sm rounded-pill me-2" href="index.html">
+        <i class="bi bi-arrow-left me-1"></i> Dashboard
+      </a>
+      <span class="navbar-brand fw-bold mb-0 fs-5">
+        <i class="bi bi-book-fill me-2"></i><span class="d-none d-sm-inline">Ruang Belajar</span>
+      </span>
+      <!-- Skor bintang di navbar -->
+      <span class="ms-auto badge bg-warning text-dark fs-6 px-3">
+        <i class="bi bi-star-fill me-1"></i>
+        <span id="skorNavbar">0</span>
+      </span>
+    </div>
+  </nav>
+
+  <!-- === KONTEN UTAMA === -->
+  <div class="container py-4">
+
+    <!-- Navigasi tab modul (Pills) -->
+    <ul class="nav nav-pills mb-4 flex-nowrap overflow-auto" id="tabModul" role="tablist">
+      <li class="nav-item me-2" role="presentation">
+        <button class="nav-link active pill-modul" id="pill-spelling"
+          data-bs-toggle="pill" data-bs-target="#modul-spelling"
+          type="button" role="tab">
+          <i class="bi bi-fonts me-1"></i> Spelling
+        </button>
+      </li>
+      <li class="nav-item me-2" role="presentation">
+        <button class="nav-link pill-modul" id="pill-word"
+          data-bs-toggle="pill" data-bs-target="#modul-word"
+          type="button" role="tab">
+          <i class="bi bi-journal-text me-1"></i> Word
+        </button>
+      </li>
+      <li class="nav-item me-2" role="presentation">
+        <button class="nav-link pill-modul" id="pill-color"
+          data-bs-toggle="pill" data-bs-target="#modul-color"
+          type="button" role="tab">
+          <i class="bi bi-palette-fill me-1"></i> Color
+        </button>
+      </li>
+      <li class="nav-item me-2" role="presentation">
+        <button class="nav-link pill-modul" id="pill-count"
+          data-bs-toggle="pill" data-bs-target="#modul-count"
+          type="button" role="tab">
+          <i class="bi bi-123 me-1"></i> Count
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link pill-modul pill-kuis" id="pill-kuis"
+          data-bs-toggle="pill" data-bs-target="#modul-kuis"
+          type="button" role="tab">
+          <i class="bi bi-bullseye me-1"></i> Mini-Kuis
+        </button>
+      </li>
+    </ul>
+
+    <!-- === ISI TAB === -->
+    <div class="tab-content" id="isiModul">
+
+      <!-- ══════════════════════════════════════════
+           MODUL 1: SPELLING
+      ══════════════════════════════════════════ -->
+      <div class="tab-pane fade show active" id="modul-spelling" role="tabpanel">
+        <div class="card border-0 shadow-sm kartu-spelling p-4">
+
+          <!-- Judul modul -->
+          <h4 class="fw-bold mb-3"><i class="bi bi-fonts me-2 teks-oranye"></i>Belajar Mengeja (Spelling)</h4>
+
+          <!-- Baris abjad A–Z -->
+          <h6 class="fw-semibold text-muted mb-2">Abjad A sampai Z:</h6>
+          <div class="d-flex flex-wrap gap-2 mb-4" id="barisAbjad">
+            <!-- Diisi otomatis oleh JS -->
+          </div>
+
+          <!-- Kata latihan 1: HI -->
+          <h6 class="fw-semibold text-muted mb-3">Latihan Mengeja Kata:</h6>
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <div class="card border-0 bg-white shadow-sm p-3 text-center">
+                <div class="huruf-besar mb-2">H — I</div>
+                <p class="fs-4 fw-bold mb-2">HI</p>
+                <p class="text-muted small mb-2">(Halo / Hai)</p>
+                <!-- Tombol suara -->
+                <button class="btn btn-suara mx-auto" onclick="ucapkanKata('hi')"
+                  title="Dengarkan pelafalan">
+                  <i class="bi bi-volume-up-fill"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kata latihan 2: CAT -->
+            <div class="col-md-6">
+              <div class="card border-0 bg-white shadow-sm p-3 text-center">
+                <div class="huruf-besar mb-2">C — A — T</div>
+                <p class="fs-4 fw-bold mb-2">CAT</p>
+                <p class="text-muted small mb-2">(Kucing)</p>
+                <button class="btn btn-suara mx-auto" onclick="ucapkanKata('cat')"
+                  title="Dengarkan pelafalan">
+                  <i class="bi bi-volume-up-fill"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- Akhir Modul Spelling -->
+
+      <!-- ══════════════════════════════════════════
+           MODUL 2: WORD (ACTION VERBS)
+      ══════════════════════════════════════════ -->
+      <div class="tab-pane fade" id="modul-word" role="tabpanel">
+        <div class="card border-0 shadow-sm kartu-word p-4">
+
+          <h4 class="fw-bold mb-1"><i class="bi bi-journal-text me-2 teks-hijau"></i>Kata Kerja (Action Verbs)</h4>
+          <p class="text-muted mb-4">Klik tombol <i class="bi bi-volume-up-fill text-primary"></i> untuk mendengarkan cara mengucapkannya!</p>
+
+          <div class="row g-3 justify-content-center">
+
+            <!-- Kartu kata: EAT -->
+            <div class="col-6 col-md-4">
+              <div class="card border-0 bg-white shadow-sm text-center p-4 kartu-kata">
+                <div class="emoji-kata mb-2">🍎</div>
+                <h3 class="fw-bold mb-0">Eat</h3>
+                <p class="text-muted small mb-3">(Makan)</p>
+                <button class="btn btn-suara mx-auto" onclick="ucapkanKata('eat')"
+                  title="Dengarkan pelafalan">
+                  <i class="bi bi-volume-up-fill"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu kata: RUN -->
+            <div class="col-6 col-md-4">
+              <div class="card border-0 bg-white shadow-sm text-center p-4 kartu-kata">
+                <div class="emoji-kata mb-2">🏃</div>
+                <h3 class="fw-bold mb-0">Run</h3>
+                <p class="text-muted small mb-3">(Berlari)</p>
+                <button class="btn btn-suara mx-auto" onclick="ucapkanKata('run')"
+                  title="Dengarkan pelafalan">
+                  <i class="bi bi-volume-up-fill"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- Akhir Modul Word -->
+
+      <!-- ══════════════════════════════════════════
+           MODUL 3: COLOR
+      ══════════════════════════════════════════ -->
+      <div class="tab-pane fade" id="modul-color" role="tabpanel">
+        <div class="card border-0 shadow-sm kartu-color p-4">
+
+          <h4 class="fw-bold mb-4"><i class="bi bi-palette-fill me-2 teks-pink"></i>Belajar Warna (Color)</h4>
+
+          <!-- Warna Primer (dengan tombol suara) -->
+          <h6 class="fw-semibold text-muted mb-3"><i class="bi bi-bullseye me-1 text-danger"></i> Warna Utama (Primary Colors):</h6>
+          <div class="d-flex flex-wrap gap-4 mb-5">
+
+            <!-- Merah / Red -->
+            <div class="text-center">
+              <div class="bulir-warna warna-red mb-2 mx-auto"></div>
+              <p class="fw-bold mb-1">Red</p>
+              <p class="text-muted small mb-1">(Merah)</p>
+              <button class="btn btn-suara btn-suara-sm mx-auto" onclick="ucapkanKata('red')"
+                title="Dengarkan"><i class="bi bi-volume-up-fill"></i></button>
+            </div>
+
+            <!-- Biru / Blue -->
+            <div class="text-center">
+              <div class="bulir-warna warna-blue mb-2 mx-auto"></div>
+              <p class="fw-bold mb-1">Blue</p>
+              <p class="text-muted small mb-1">(Biru)</p>
+              <button class="btn btn-suara btn-suara-sm mx-auto" onclick="ucapkanKata('blue')"
+                title="Dengarkan"><i class="bi bi-volume-up-fill"></i></button>
+            </div>
+
+            <!-- Kuning / Yellow -->
+            <div class="text-center">
+              <div class="bulir-warna warna-yellow mb-2 mx-auto"></div>
+              <p class="fw-bold mb-1">Yellow</p>
+              <p class="text-muted small mb-1">(Kuning)</p>
+              <button class="btn btn-suara btn-suara-sm mx-auto" onclick="ucapkanKata('yellow')"
+                title="Dengarkan"><i class="bi bi-volume-up-fill"></i></button>
+            </div>
+
+          </div>
+
+          <!-- Warna Sekunder (tanpa tombol suara) -->
+          <h6 class="fw-semibold text-muted mb-3"><i class="bi bi-palette me-1 text-primary"></i> Warna Campuran (Secondary Colors):</h6>
+          <div class="d-flex flex-wrap gap-4">
+
+            <!-- Hijau / Green -->
+            <div class="text-center">
+              <div class="bulir-warna warna-green mb-2 mx-auto"></div>
+              <p class="fw-bold mb-1">Green</p>
+              <p class="text-muted small mb-0">(Hijau)</p>
+            </div>
+
+            <!-- Oranye / Orange -->
+            <div class="text-center">
+              <div class="bulir-warna warna-orange mb-2 mx-auto"></div>
+              <p class="fw-bold mb-1">Orange</p>
+              <p class="text-muted small mb-0">(Oranye)</p>
+            </div>
+
+            <!-- Ungu / Purple -->
+            <div class="text-center">
+              <div class="bulir-warna warna-purple mb-2 mx-auto"></div>
+              <p class="fw-bold mb-1">Purple</p>
+              <p class="text-muted small mb-0">(Ungu)</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- Akhir Modul Color -->
+
+      <!-- ══════════════════════════════════════════
+           MODUL 4: COUNT (BERHITUNG)
+      ══════════════════════════════════════════ -->
+      <div class="tab-pane fade" id="modul-count" role="tabpanel">
+        <div class="card border-0 shadow-sm kartu-count p-4">
+
+          <h4 class="fw-bold mb-1"><i class="bi bi-123 me-2 teks-ungu"></i>Belajar Angka (Count)</h4>
+          <p class="text-muted mb-4">Klik <i class="bi bi-volume-up-fill text-primary"></i> untuk mendengarkan nama angka dalam bahasa Inggris!</p>
+
+          <!-- Grid angka 1–10 (diisi JS) -->
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3" id="gridAngka">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+
+        </div>
+      </div>
+      <!-- Akhir Modul Count -->
+
+      <!-- ══════════════════════════════════════════
+           MODUL 5: MINI-KUIS
+      ══════════════════════════════════════════ -->
+      <div class="tab-pane fade" id="modul-kuis" role="tabpanel">
+        <div class="card border-0 shadow-sm kartu-kuis p-4">
+
+          <h4 class="fw-bold mb-1"><i class="bi bi-bullseye me-2 text-danger"></i>Mini-Kuis!</h4>
+          <p class="text-muted mb-4">Jawab pertanyaan berikut. Jawaban benar dapat <strong>+5 <i class="bi bi-star-fill text-warning"></i></strong>!</p>
+
+          <!-- Kontainer soal kuis (diisi JS) -->
+          <div id="kontainerKuis">
+            <!-- Soal akan ditampilkan oleh JavaScript -->
+          </div>
+
+          <!-- Pesan jika jawaban salah -->
+          <div class="alert alert-danger d-none mt-3" id="pesanSalah" role="alert">
+            <i class="bi bi-x-circle-fill me-1"></i>
+            Oops! Jawaban salah. Coba lagi, ya! <i class="bi bi-arrow-repeat ms-1"></i>
+          </div>
+
+          <!-- Pesan jika semua soal sudah dijawab benar -->
+          <div class="alert alert-success d-none mt-3" id="pesanSelesai" role="alert">
+            <i class="bi bi-check-circle-fill me-1"></i>
+            Semua soal sudah dijawab! Kamu hebat! <i class="bi bi-trophy-fill text-warning ms-1"></i>
+          </div>
+
+        </div>
+      </div>
+      <!-- Akhir Modul Kuis -->
+
+    </div>
+    <!-- Akhir tab-content -->
+
+  </div>
+  <!-- Akhir konten utama -->
+
+
+  <!-- ═══════════════════════════════════════════
+       MODAL SELAMAT (muncul saat jawaban benar)
+  ═══════════════════════════════════════════ -->
+  <div class="modal fade" id="modalSelamat" tabindex="-1"
+    aria-labelledby="judulModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg modal-selamat">
+        <div class="modal-body text-center p-5">
+
+          <!-- Animasi bintang / piala -->
+          <div class="mb-2 ikon-selamat">
+            <i class="bi bi-star-fill mx-1"></i>
+            <i class="bi bi-trophy-fill mx-1 text-warning"></i>
+            <i class="bi bi-star-fill mx-1"></i>
+          </div>
+          <h3 class="fw-bold mb-1 teks-ungu">Jawaban Benar!</h3>
+          <p class="fs-5 text-muted mb-1">Kamu luar biasa!</p>
+          <p class="fs-4 fw-bold mb-4 teks-emas">
+            + 5 <i class="bi bi-star-fill"></i> Bintang!
+          </p>
+
+          <!-- Skor terkini setelah dapat poin -->
+          <p class="text-muted mb-3">
+            Total bintangmu sekarang:
+            <strong id="skorDiModal" class="fs-5 teks-emas">0 <i class="bi bi-star-fill"></i></strong>
+          </p>
+
+          <!-- Tombol tutup modal -->
+          <button type="button" class="btn btn-main-anak px-4"
+            data-bs-dismiss="modal">
+            Lanjut Belajar! <i class="bi bi-arrow-right-circle-fill ms-1"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Akhir Modal Selamat -->
+
+
+  <!-- Bootstrap JS Bundle via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Logika kustom proyek -->
+  <script src="script.js"></script>
+</body>
+</html>
